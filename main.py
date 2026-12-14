@@ -54,12 +54,14 @@ def solve(data):
 
 
 def main():
-    name = os.listdir("/input")[0]
-    with open("/input/" + name, "rb") as f:
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    name = os.listdir(in_dir)[0]
+    with open(os.path.join(in_dir, name), "rb") as f:
         answer = solve(f.read())
     out = name[:-3] + ".out" if name.endswith(".in") else name + ".out"
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/" + out, "w") as f:
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, out), "w") as f:
         f.write(str(answer) + "\n")
 
 
